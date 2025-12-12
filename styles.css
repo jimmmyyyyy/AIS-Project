@@ -1,0 +1,194 @@
+/* Global Styles & Reset */
+:root {
+    --chocolate-dark: #3E2723;   /* Rich dark brown */
+    --cocoa-medium: #5D4037;    /* Medium brown for backgrounds */
+    --caramel-light: #FFCC80;   /* Light accent/button color */
+    --milk-white: #FFFDE7;      /* Creamy white text/background */
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Merriweather', serif;
+}
+
+body {
+    font-family: var(--font-body);
+    margin: 0;
+    padding: 0;
+    line-height: 1.7;
+    color: var(--chocolate-dark);
+    background-color: var(--milk-white);
+    scroll-behavior: smooth;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    color: var(--chocolate-dark);
+}
+
+a {
+    text-decoration: none;
+    color: var(--chocolate-dark);
+}
+
+/* --- Navigation --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background-color: var(--cocoa-medium);
+    color: var(--milk-white);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: var(--milk-white);
+}
+
+.navbar a {
+    color: var(--caramel-light);
+    margin-left: 20px;
+    font-weight: 700;
+    transition: color 0.3s;
+}
+
+.navbar a:hover {
+    color: white;
+}
+
+/* --- Hero Section --- */
+.hero-section {
+    /* Placeholder background image for a brownie site */
+    background: url('https://placehold.co/1200x500/3E2723/FFCC80?text=Delicious+Brownies') no-repeat center center/cover;
+    padding: 120px 5%;
+    text-align: center;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    min-height: 400px;
+}
+
+.hero-content h1 {
+    font-size: 4em;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.hero-content p {
+    font-size: 1.5em;
+    margin-bottom: 30px;
+}
+
+.button {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 5px;
+    font-weight: 700;
+    transition: background-color 0.3s;
+}
+
+.button.primary {
+    background-color: var(--caramel-light);
+    color: var(--chocolate-dark);
+    border: 2px solid var(--caramel-light);
+}
+
+.button.primary:hover {
+    background-color: white;
+}
+
+/* --- Recipes Section --- */
+.recipes-section {
+    padding: 80px 5%;
+    text-align: center;
+}
+
+.recipes-section h2 {
+    font-size: 3em;
+    margin-bottom: 50px;
+}
+
+.recipe-card {
+    background: white;
+    padding: 40px;
+    margin-bottom: 50px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    text-align: left;
+    border: 1px solid var(--cocoa-medium);
+}
+
+.secondary-bg {
+    background-color: var(--milk-white);
+    border: 1px dashed var(--caramel-light);
+}
+
+.recipe-title {
+    font-size: 2.2em;
+    margin-top: 0;
+    border-bottom: 3px solid var(--caramel-light);
+    padding-bottom: 10px;
+}
+
+.recipe-description {
+    font-style: italic;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+/* CSS Grid for Ingredients/Instructions Layout */
+.recipe-details {
+    display: grid;
+    grid-template-columns: 1fr 2fr; /* Ingredients take 1 column, Instructions take 2 */
+    gap: 40px;
+}
+
+.ingredients, .instructions {
+    padding: 20px;
+    background-color: var(--cocoa-medium);
+    color: white;
+    border-radius: 5px;
+}
+
+.ingredients h4, .instructions h4 {
+    color: var(--caramel-light);
+    font-size: 1.5em;
+    margin-top: 0;
+}
+
+.ingredients ul, .instructions ol {
+    padding-left: 20px;
+}
+
+.instructions ol {
+    line-height: 2;
+}
+
+/* --- Footer --- */
+footer {
+    padding: 25px 5%;
+    text-align: center;
+    background-color: var(--chocolate-dark);
+    color: var(--caramel-light);
+    font-size: 1em;
+}
+
+/* --- Media Query for Mobile --- */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+    }
+    .navbar nav {
+        margin-top: 10px;
+    }
+    .navbar a {
+        margin: 0 10px;
+    }
+    .hero-content h1 {
+        font-size: 3em;
+    }
+    .recipe-details {
+        grid-template-columns: 1fr; /* Stack ingredients and instructions on mobile */
+    }
+}
